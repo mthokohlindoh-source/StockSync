@@ -7,85 +7,78 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
 body{background:#070B14;color:white;overflow-x:hidden}
-/* 4. VISUAL EXPERIENCE */
 .blob{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0;pointer-events:none}
 .b1{background:#00FFA3;top:-100px;left:-100px}.b2{background:#6C5CFF;bottom:-100px;right:-100px}
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
-nav b{font-size:20px} nav b span{color:#00FFA3} nav a{color:#ccc;text-decoration:none;font-size:13px;font-weight:600}
-.btn{background:#00FFA3;color:#000;padding:10px 18px;border-radius:999px;font-weight:800;border:none;cursor:pointer}
-.btn2{background:transparent;color:white;border:1px solid rgba(255,255,255,.3);padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
-section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.15);width:max-content;max-width:95vw}
+nav b{font-size:19px} nav b span{color:#00FFA3} nav a{color:#ccc;text-decoration:none;font-size:13px;font-weight:600}
+.btn{background:#00FFA3;color:#000;padding:12px 20px;border-radius:999px;font-weight:800;border:none;cursor:pointer;font-size:15px}
+.btn2{background:transparent;color:white;border:1px solid rgba(255,255,255,.3);padding:12px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 20px 80px}
 h1{font-size:clamp(38px,7vw,72px);line-height:1.05;font-weight:900} h1 span{color:#00FFA3}
 p.sub{color:#A0A8B8;max-width:580px;margin:18px auto;font-size:17px;line-height:1.6}
-/* 1. 3D CARD */
-.hero-card{margin-top:36px;width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:24px;backdrop-filter:blur(20px);box-shadow:0 40px 80px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .2s;text-align:left}
-.top-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;flex:1;min-width:140px}
+.hero-card{margin-top:30px;width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:22px;backdrop-filter:blur(20px);box-shadow:0 40px 80px rgba(0,0,0,.5);text-align:left}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;flex:1;min-width:140px}
 .stat small{color:#A0A8B8}.stat b{font-size:24px;display:block;margin-top:4px}
 .grid{width:min(1100px,95%);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
-@media(max-width:750px){.grid{grid-template-columns:1fr}}
-/* 2+3. PARALLAX + SCROLL */
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;text-align:left;transform:translateY(50px);opacity:0;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:750px){.grid{grid-template-columns:1fr} nav a{display:none}}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;text-align:left;transform:translateY(50px);opacity:0;transition:all .8s}
 .card.show{transform:translateY(0);opacity:1}
-.card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(-6deg) scale(1.02)}
 .card h3{font-size:20px}.card p{color:#A0A8B8;font-size:14px;margin-top:8px;line-height:1.5}
-.parallax{position:absolute;font-size:110px;font-weight:900;opacity:.06;white-space:nowrap;pointer-events:none}
-.pill{display:inline-block;background:rgba(0,255,163,.15);color:#00FFA3;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin:4px}
-input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:white;padding:12px 14px;border-radius:12px;margin-top:10px;outline:none}
+.parallax{position:absolute;font-size:100px;font-weight:900;opacity:.06;white-space:nowrap;pointer-events:none}
+.pill{display:inline-block;background:rgba(0,255,163,.15);color:#00FFA3;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin:3px}
+input,select{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:white;padding:13px 14px;border-radius:12px;margin-top:10px;outline:none;font-size:15px}
+input::placeholder{color:#888}
+.prod{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-top:12px;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.small-btn{background:rgba(255,255,255,.12);color:white;border:none;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer}
+.small-btn.green{background:#00FFA3;color:#000}
+.small-btn.red{background:#FF4D4D;color:white}
 </style>
 </head>
 <body>
 <div class="blob b1" id="blob1"></div><div class="blob b2"></div>
-<nav><b>Stock<span>Sync</span></b><a href="#features">Features</a><a href="#how">How It Works</a><button class="btn">Open App</button></nav>
+<nav><b>Stock<span>Sync</span></b><a href="#features">Features</a><a href="#how">How It Works</a><button class="btn" onclick="openApp()" style="padding:9px 16px">Open App</button></nav>
 
-<!-- STORY 1: HOOK -->
-<section>
+<!-- HERO -->
+<section id="top">
 <div class="parallax" id="plx1">STOCK • SALES • SYNC • STOCK • SALES • SYNC</div>
 <p style="letter-spacing:3px;color:#00FFA3;font-weight:700;font-size:13px">FOR ANY SHOP. ANY BUSINESS. ANY COMPANY.</p>
 <h1>Your Shop At A Glance.<br><span>Keep Track, Sell More.</span></h1>
 <p class="sub">StockSync helps any business manage stock, sales and staff in one place. Admin controls everything — add, edit, delete, change. No fixed products. You decide what you sell.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn" style="padding:16px 30px;font-size:16px">Start Managing Free →</button><button class="btn2">See How It Works</button></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn" onclick="openApp()" style="padding:16px 30px;font-size:16px">Start Managing Free →</button><button class="btn2" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How It Works</button></div>
 
-<!-- 3D DASHBOARD PREVIEW - GENERIC -->
 <div class="hero-card" id="heroCard">
-<div class="top-row">
-<div><small style="color:#A0A8B8">TODAY'S OVERVIEW</small><div style="font-size:28px;font-weight:900;margin-top:4px" id="shopNamePreview">Your Shop Name</div><small style="color:#A0A8B8">Admin can change this anytime in Settings</small></div>
-<div style="text-align:right"><span class="pill">● Live</span><div style="font-weight:800;color:#00FFA3;margin-top:6px">Admin • Full Control</div></div>
-</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><small style="color:#A0A8B8">TODAY'S OVERVIEW</small><div style="font-size:28px;font-weight:900;margin-top:4px" id="shopNamePreview">Your Shop Name</div><small style="color:#A0A8B8">Admin can change this in Settings below</small></div><div style="text-align:right"><div style="font-weight:800;color:#00FFA3;margin-top:6px">Admin • Full Control</div></div></div>
 <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
 <div class="stat"><small>Total Items</small><b id="c1">0</b></div>
 <div class="stat"><small>Total Qty</small><b id="c2">0</b></div>
-<div class="stat"><small>Low Stock</small><b style="color:#FFB020">0</b></div>
-<div class="stat"><small>Total Sales</small><b style="color:#00FFA3">R 0.00</b></div>
+<div class="stat"><small>Low Stock</small><b style="color:#FFB020" id="c3">0</b></div>
+<div class="stat"><small>Total Sales</small><b style="color:#00FFA3" id="c4">R 0.00</b></div>
 </div>
-<div style="margin-top:14px;background:rgba(255,255,255,.06);border-radius:14px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-<input id="demoInput" placeholder="Try it: Type your product name here..." style="flex:1;margin:0">
-<button class="btn" onclick="addDemo()">+ Add Product</button>
-</div>
-<p style="color:#888;font-size:13px;margin-top:10px">↑ This is a live demo. In the real app, Admin can Add / Edit / Delete any product.</p>
+<p style="color:#A0A8B8;font-size:14px;margin-top:14px">Your Dashboard — scroll down to open the full app and start adding real products.</p>
+<button class="btn" onclick="openApp()" style="margin-top:12px;width:100%">Open My Dashboard ↓</button>
 </div>
 </section>
 
-<!-- STORY 2: PROBLEM -> SOLUTION -->
+<!-- FEATURES -->
 <section id="features">
 <h1 style="font-size:clamp(30px,5vw,50px)">Everything Your Shop Needs.<br><span>Nothing It Doesn't.</span></h1>
 <p class="sub">Built for any company — spaza, salon, hardware, clothing, tuckshop, pharmacy. You set it up your way.</p>
 <div class="grid">
 <div class="card"><h3>📦 Products - Admin Controls</h3><p>Add any product. Edit name, price, qty, barcode anytime. Delete when you want. No limits.</p><p style="margin-top:10px"><span class="pill">Add</span><span class="pill">Edit</span><span class="pill">Delete</span></p></div>
-<div class="card"><h3>⚠️ Low Stock Alerts</h3><p>Admin sets the number. E.g. alert at 5. Get a popup when any product runs low. Never run out again.</p><p style="margin-top:10px"><span class="pill">Custom Alert Level</span></p></div>
-<div class="card"><h3>🔍 Barcode Scanner</h3><p>Scan to find or sell a product fast. Type barcode if no camera. Works for any product.</p></div>
+<div class="card"><h3>⚠️ Low Stock Alerts</h3><p>Admin sets the number. E.g. alert at 5. Get a popup when any product runs low. Never run out again.</p></div>
+<div class="card"><h3>🔍 Barcode Scanner</h3><p>Scan or type barcode to find or sell a product fast. Works for any product.</p></div>
 <div class="card"><h3>💰 Sales & Sales Report</h3><p>Tap + / - to sell. See total sales in Rands. View full sales report anytime.</p></div>
-<div class="card"><h3>👥 Staff - Admin Only</h3><p>Add staff as Admin, Cashier or Viewer. Change passwords. Remove staff. You control who sees what.</p></div>
-<div class="card"><h3>☁️ Backup, Export & Sync</h3><p>Export to Excel (CSV), Download Full Backup, Restore Backup, Cloud Sync Now. Your data is safe.</p></div>
+<div class="card"><h3>👥 Staff - Admin Only</h3><p>Add staff as Admin, Cashier or Viewer. Change passwords. Remove staff.</p></div>
+<div class="card"><h3>☁️ Backup, Export & Sync</h3><p>Export to Excel (CSV), Download Backup, Restore Backup, Cloud Sync. Your data is safe.</p></div>
 </div>
 </section>
 
-<!-- STORY 3: HOW IT WORKS -->
+<!-- HOW -->
 <section id="how">
 <h1>How It Works</h1>
 <p class="sub">3 steps. 2 minutes. Done.</p>
 <div class="grid">
-<div class="card"><h3>1. Set Your Shop</h3><p>Admin enters Shop Name, adds Staff, sets Low Stock level in Settings. One time only.</p></div>
+<div class="card"><h3>1. Set Your Shop</h3><p>Admin enters Shop Name, adds Staff, sets Low Stock level in Settings.</p></div>
 <div class="card"><h3>2. Add Your Stock</h3><p>Add any products you sell. Name, Qty, Price, Barcode. Edit anytime.</p></div>
 <div class="card"><h3>3. Sell & Track</h3><p>Sell with barcode or tap. See sales, low stock, reports. Sync to cloud.</p></div>
 </div>
@@ -93,40 +86,118 @@ input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,
 <b>✏️ Admin Can Edit Everything:</b>
 <p style="color:#A0A8B8;font-size:14px;margin-top:8px;line-height:1.6">Shop Name • Product Name • Price • Quantity • Barcode • Low Stock Level • Staff • Passwords • Appearance Dark / Light • All Settings</p>
 </div>
+<button class="btn" onclick="openApp()" style="margin-top:24px;padding:16px 30px">Start Now →</button>
 </section>
 
-<!-- STORY 4: CTA -->
+<!-- REAL APP - THIS IS WHERE BUTTONS GO -->
+<section id="app">
+<h1 style="font-size:clamp(30px,5vw,50px)">Your <span>Dashboard</span></h1>
+<p class="sub">This is the real app. Add products, edit them, sell them. It saves on your phone.</p>
+
+<div style="width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:20px;text-align:left">
+<label style="color:#A0A8B8;font-size:13px">SHOP NAME - Admin can change</label>
+<input id="shopInput" placeholder="Type your shop name... e.g. My Shop" oninput="saveShop()">
+<label style="color:#A0A8B8;font-size:13px;display:block;margin-top:14px">LOW STOCK ALERT AT</label>
+<input id="lowInput" type="number" value="5" oninput="saveLow()">
+
+<h3 style="margin-top:22px">+ Add New Product</h3>
+<input id="pName" placeholder="Product name - any product">
+<input id="pQty" type="number" placeholder="Quantity - e.g. 10">
+<input id="pPrice" type="number" placeholder="Price (R) - e.g. 25">
+<input id="pBarcode" placeholder="Barcode (optional)">
+<button class="btn" onclick="addProduct()" style="margin-top:12px;width:100%">+ Add Product</button>
+
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+<input id="search" placeholder="🔍 Search product or scan barcode..." oninput="render()" style="flex:1;margin:0">
+<button class="small-btn" onclick="exportCSV()">Export Excel (CSV)</button>
+<button class="small-btn" onclick="clearAll()">Clear All</button>
+</div>
+
+<h3 style="margin-top:22px">Your Products (<span id="countLabel">0</span>)</h3>
+<div id="list"></div>
+<p id="emptyMsg" style="color:#888;font-size:14px;margin-top:12px">No products yet. Add your first product above.</p>
+</div>
+<button class="btn2" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})" style="margin-top:20px">↑ Back To Top</button>
+</section>
+
+<!-- CTA -->
 <section>
 <h1>Ready To<br><span>Sync Your Shop?</span></h1>
-<p class="sub">Join shops and businesses using StockSync to stop guessing and start knowing what's in stock.</p>
-<button class="btn" style="padding:18px 36px;font-size:18px">Open StockSync App</button>
-<p style="margin-top:14px;color:#888;font-size:13px">No fixed products. No fixed shop. Your business, your way.</p>
+<p class="sub">Stop guessing. Start knowing what's in stock.</p>
+<button class="btn" onclick="openApp()" style="padding:18px 36px;font-size:18px">Open StockSync App</button>
 </section>
 
 <script>
-// 1. 3D TILT
-const hero=document.getElementById('heroCard');
+let products = JSON.parse(localStorage.getItem('ss_products')||'[]');
+let sales = parseFloat(localStorage.getItem('ss_sales')||'0');
+let lowAt = parseInt(localStorage.getItem('ss_low')||'5');
+let shop = localStorage.getItem('ss_shop')||'';
+document.getElementById('lowInput').value = lowAt;
+document.getElementById('shopInput').value = shop;
+if(shop) document.getElementById('shopNamePreview').innerText = shop;
+
+function openApp(){ document.getElementById('app').scrollIntoView({behavior:'smooth'}); }
+function saveShop(){ shop=document.getElementById('shopInput').value; localStorage.setItem('ss_shop',shop); document.getElementById('shopNamePreview').innerText=shop||'Your Shop Name'; }
+function saveLow(){ lowAt=parseInt(document.getElementById('lowInput').value)||5; localStorage.setItem('ss_low',lowAt); render(); }
+function save(){ localStorage.setItem('ss_products',JSON.stringify(products)); localStorage.setItem('ss_sales',sales); render(); }
+function addProduct(){
+  const n=document.getElementById('pName').value.trim();
+  const q=parseInt(document.getElementById('pQty').value)||0;
+  const pr=parseFloat(document.getElementById('pPrice').value)||0;
+  const b=document.getElementById('pBarcode').value.trim();
+  if(!n){ alert('Please type a product name first'); return; }
+  products.push({name:n,qty:q,price:pr,barcode:b});
+  document.getElementById('pName').value=''; document.getElementById('pQty').value=''; document.getElementById('pPrice').value=''; document.getElementById('pBarcode').value='';
+  save(); alert('Added: '+n);
+}
+function sell(i,amount){
+  if(products[i].qty+amount<0){ alert('Not enough stock'); return; }
+  products[i].qty+=amount;
+  if(amount<0) sales+=products[i].price;
+  if(amount>0) sales-=products[i].price;
+  if(sales<0) sales=0;
+  save();
+}
+function editProduct(i){
+  const p=products[i];
+  const n=prompt('Edit product name:',p.name); if(n===null) return;
+  const q=prompt('Edit quantity:',p.qty); if(q===null) return;
+  const pr=prompt('Edit price (R):',p.price); if(pr===null) return;
+  const b=prompt('Edit barcode:',p.barcode); if(b===null) return;
+  products[i]={name:n||p.name,qty:parseInt(q)||0,price:parseFloat(pr)||0,barcode:b||''};
+  save();
+}
+function delProduct(i){ if(confirm('Delete '+products[i].name+'?')){ products.splice(i,1); save(); } }
+function clearAll(){ if(confirm('Delete ALL products and reset sales?')){ products=[]; sales=0; save(); } }
+function exportCSV(){
+  if(!products.length){ alert('No products to export yet'); return; }
+  let csv='Name,Qty,Price,Barcode\n'+products.map(p=>`"${p.name}",${p.qty},${p.price},"${p.barcode}"`).join('\n');
+  let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='stocksync.csv'; a.click();
+}
+function render(){
+  const q=(document.getElementById('search')?.value||'').toLowerCase();
+  const filtered=products.filter(p=>p.name.toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q));
+  document.getElementById('c1').innerText=products.length;
+  document.getElementById('c2').innerText=products.reduce((s,p)=>s+p.qty,0);
+  document.getElementById('c3').innerText=products.filter(p=>p.qty<=lowAt).length;
+  document.getElementById('c4').innerText='R '+sales.toFixed(2);
+  document.getElementById('countLabel').innerText=filtered.length;
+  document.getElementById('emptyMsg').style.display=filtered.length?'none':'block';
+  document.getElementById('list').innerHTML=filtered.map((p,idx)=>{
+    const realIdx=products.indexOf(p);
+    const low=p.qty<=lowAt?' <span style="color:#FFB020;font-weight:800">⚠️ LOW</span>':'';
+    return `<div class="prod"><div><b>${p.name}</b>${low}<br><small style="color:#A0A8B8">Qty: ${p.qty} • R ${p.price.toFixed(2)} ${p.barcode?'• '+p.barcode:''}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="small-btn green" onclick="sell(${realIdx},-1)">Sell -1</button><button class="small-btn" onclick="sell(${realIdx},1)">+1</button><button class="small-btn" onclick="editProduct(${realIdx})">Edit</button><button class="small-btn red" onclick="delProduct(${realIdx})">Delete</button></div></div>`;
+  }).join('');
+}
+render();
+// Parallax + Scroll reveal
 document.addEventListener('mousemove',e=>{
   const x=(e.clientX/window.innerWidth-0.5), y=(e.clientY/window.innerHeight-0.5);
-  hero.style.transform=`perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
-  document.getElementById('blob1').style.transform=`translate(${x*60}px, ${y*60}px)`;
-  document.getElementById('plx1').style.transform=`translateX(${x*-80}px)`;
+  const b=document.getElementById('blob1'); if(b) b.style.transform=`translate(${x*60}px, ${y*60}px)`;
+  const p=document.getElementById('plx1'); if(p) p.style.transform=`translateX(${x*-80}px)`;
 });
-// 3. SCROLL REVEAL
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.2});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
 document.querySelectorAll('.card').forEach(c=>obs.observe(c));
-// DEMO: Admin can add generic product
-let count=0;
-function addDemo(){
-  const v=document.getElementById('demoInput').value.trim();
-  if(!v) return alert('Type a product name first - any product, your choice');
-  count++;
-  document.getElementById('c1').innerText=count;
-  document.getElementById('c2').innerText=count;
-  document.getElementById('shopNamePreview').innerText='Your Shop - Demo';
-  document.getElementById('demoInput').value='';
-  alert('Added: '+v+' — In real app, Admin can now Edit / Delete it too.');
-}
 </script>
 </body>
 </html>
