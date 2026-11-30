@@ -7,17 +7,21 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
 body{background:#070B14;color:white;overflow-x:hidden}
+body.light{background:#F2F4F7;color:#111}
+body.light .hero-card,body.light .card,body.light .prod,body.light .app-box{ background:#fff !important; color:#111; border-color:#ddd !important}
+body.light p.sub,body.light .card p,body.light small{color:#666 !important}
 .blob{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0;pointer-events:none}
 .b1{background:#00FFA3;top:-100px;left:-100px}.b2{background:#6C5CFF;bottom:-100px;right:-100px}
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.15);width:max-content;max-width:95vw}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.15);max-width:95vw}
 nav b{font-size:19px} nav b span{color:#00FFA3} nav a{color:#ccc;text-decoration:none;font-size:13px;font-weight:600}
 .btn{background:#00FFA3;color:#000;padding:12px 20px;border-radius:999px;font-weight:800;border:none;cursor:pointer;font-size:15px}
 .btn2{background:transparent;color:white;border:1px solid rgba(255,255,255,.3);padding:12px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+body.light .btn2{color:#111;border-color:#ccc}
 section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 20px 80px}
 h1{font-size:clamp(38px,7vw,72px);line-height:1.05;font-weight:900} h1 span{color:#00FFA3}
 p.sub{color:#A0A8B8;max-width:580px;margin:18px auto;font-size:17px;line-height:1.6}
-.hero-card{margin-top:30px;width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:22px;backdrop-filter:blur(20px);box-shadow:0 40px 80px rgba(0,0,0,.5);text-align:left}
-.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;flex:1;min-width:140px}
+.hero-card,.app-box{margin-top:30px;width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:22px;backdrop-filter:blur(20px);box-shadow:0 40px 80px rgba(0,0,0,.3);text-align:left}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;flex:1;min-width:130px}
 .stat small{color:#A0A8B8}.stat b{font-size:24px;display:block;margin-top:4px}
 .grid{width:min(1100px,95%);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
 @media(max-width:750px){.grid{grid-template-columns:1fr} nav a{display:none}}
@@ -26,153 +30,219 @@ p.sub{color:#A0A8B8;max-width:580px;margin:18px auto;font-size:17px;line-height:
 .card h3{font-size:20px}.card p{color:#A0A8B8;font-size:14px;margin-top:8px;line-height:1.5}
 .parallax{position:absolute;font-size:100px;font-weight:900;opacity:.06;white-space:nowrap;pointer-events:none}
 .pill{display:inline-block;background:rgba(0,255,163,.15);color:#00FFA3;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin:3px}
-input,select{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:white;padding:13px 14px;border-radius:12px;margin-top:10px;outline:none;font-size:15px}
+input,select{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff;padding:13px 14px;border-radius:12px;margin-top:10px;outline:none;font-size:15px}
+body.light input,body.light select{background:#fff;color:#111;border-color:#ddd}
 input::placeholder{color:#888}
 .prod{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-top:12px;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .small-btn{background:rgba(255,255,255,.12);color:white;border:none;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer}
+body.light .small-btn{background:#eee;color:#111}
 .small-btn.green{background:#00FFA3;color:#000}
 .small-btn.red{background:#FF4D4D;color:white}
+#loginScreen{position:fixed;inset:0;z-index:100;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.login-box{background:#11182A;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:24px;width:min(420px,95%);text-align:left}
+.hidden{display:none !important}
 </style>
 </head>
 <body>
 <div class="blob b1" id="blob1"></div><div class="blob b2"></div>
-<nav><b>Stock<span>Sync</span></b><a href="#features">Features</a><a href="#how">How It Works</a><button class="btn" onclick="openApp()" style="padding:9px 16px">Open App</button></nav>
+
+<!-- LOGIN POPUP -->
+<div id="loginScreen">
+<div class="login-box">
+<h2 style="font-size:26px">Welcome Back 👋</h2>
+<p style="color:#A0A8B8;font-size:14px;margin-top:6px">Login to your shop. First time? Use Admin below.</p>
+<div style="background:rgba(0,255,163,.1);border-radius:12px;padding:12px;margin-top:14px;font-size:13px;line-height:1.5">Default Admin<br><b>Username: admin</b><br><b>Password: admin123</b><br><span style="color:#A0A8B8">Change it in Settings after login.</span></div>
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+<button class="btn" onclick="doLogin()" style="width:100%;margin-top:14px">Login →</button>
+<button class="btn2" onclick="closeLogin()" style="width:100%;margin-top:10px">Cancel</button>
+<p id="loginError" style="color:#FF4D4D;font-size:13px;margin-top:10px"></p>
+</div>
+</div>
+
+<nav><b>Stock<span>Sync</span></b><a href="#features">Features</a><a href="#how">How It Works</a><span id="userBadge" class="pill hidden"></span><button class="btn" id="navLoginBtn" onclick="openLogin()" style="padding:9px 16px">Login</button><button class="btn hidden" id="navLogoutBtn" onclick="doLogout()" style="padding:9px 16px;background:#FF4D4D;color:white">Logout</button></nav>
 
 <!-- HERO -->
 <section id="top">
 <div class="parallax" id="plx1">STOCK • SALES • SYNC • STOCK • SALES • SYNC</div>
 <p style="letter-spacing:3px;color:#00FFA3;font-weight:700;font-size:13px">FOR ANY SHOP. ANY BUSINESS. ANY COMPANY.</p>
 <h1>Your Shop At A Glance.<br><span>Keep Track, Sell More.</span></h1>
-<p class="sub">StockSync helps any business manage stock, sales and staff in one place. Admin controls everything — add, edit, delete, change. No fixed products. You decide what you sell.</p>
+<p class="sub">Admin controls everything — add, edit, delete, change. Staff can help sell. No fixed products. You decide what you sell.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn" onclick="openApp()" style="padding:16px 30px;font-size:16px">Start Managing Free →</button><button class="btn2" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How It Works</button></div>
-
-<div class="hero-card" id="heroCard">
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><small style="color:#A0A8B8">TODAY'S OVERVIEW</small><div style="font-size:28px;font-weight:900;margin-top:4px" id="shopNamePreview">Your Shop Name</div><small style="color:#A0A8B8">Admin can change this in Settings below</small></div><div style="text-align:right"><div style="font-weight:800;color:#00FFA3;margin-top:6px">Admin • Full Control</div></div></div>
+<div class="hero-card">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><small style="color:#A0A8B8">TODAY'S OVERVIEW</small><div style="font-size:28px;font-weight:900;margin-top:4px" id="shopNamePreview">Your Shop Name</div><small style="color:#A0A8B8">Admin can change this in Settings</small></div><div style="text-align:right"><div style="font-weight:800;color:#00FFA3;margin-top:6px" id="roleLabel">Not logged in</div></div></div>
 <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
 <div class="stat"><small>Total Items</small><b id="c1">0</b></div>
 <div class="stat"><small>Total Qty</small><b id="c2">0</b></div>
 <div class="stat"><small>Low Stock</small><b style="color:#FFB020" id="c3">0</b></div>
 <div class="stat"><small>Total Sales</small><b style="color:#00FFA3" id="c4">R 0.00</b></div>
 </div>
-<p style="color:#A0A8B8;font-size:14px;margin-top:14px">Your Dashboard — scroll down to open the full app and start adding real products.</p>
-<button class="btn" onclick="openApp()" style="margin-top:12px;width:100%">Open My Dashboard ↓</button>
+<button class="btn" onclick="openApp()" style="margin-top:14px;width:100%">Open My Dashboard ↓</button>
 </div>
 </section>
 
-<!-- FEATURES -->
 <section id="features">
-<h1 style="font-size:clamp(30px,5vw,50px)">Everything Your Shop Needs.<br><span>Nothing It Doesn't.</span></h1>
-<p class="sub">Built for any company — spaza, salon, hardware, clothing, tuckshop, pharmacy. You set it up your way.</p>
+<h1 style="font-size:clamp(30px,5vw,50px)">Everything Your Shop Needs.</h1>
+<p class="sub">Built for any company. You set it up your way.</p>
 <div class="grid">
-<div class="card"><h3>📦 Products - Admin Controls</h3><p>Add any product. Edit name, price, qty, barcode anytime. Delete when you want. No limits.</p><p style="margin-top:10px"><span class="pill">Add</span><span class="pill">Edit</span><span class="pill">Delete</span></p></div>
-<div class="card"><h3>⚠️ Low Stock Alerts</h3><p>Admin sets the number. E.g. alert at 5. Get a popup when any product runs low. Never run out again.</p></div>
-<div class="card"><h3>🔍 Barcode Scanner</h3><p>Scan or type barcode to find or sell a product fast. Works for any product.</p></div>
-<div class="card"><h3>💰 Sales & Sales Report</h3><p>Tap + / - to sell. See total sales in Rands. View full sales report anytime.</p></div>
-<div class="card"><h3>👥 Staff - Admin Only</h3><p>Add staff as Admin, Cashier or Viewer. Change passwords. Remove staff.</p></div>
-<div class="card"><h3>☁️ Backup, Export & Sync</h3><p>Export to Excel (CSV), Download Backup, Restore Backup, Cloud Sync. Your data is safe.</p></div>
+<div class="card"><h3>📦 Products - Admin Controls</h3><p>Add, edit, delete any product. No limits.</p></div>
+<div class="card"><h3>⚠️ Low Stock Alerts</h3><p>Admin sets the number. Popup when low.</p></div>
+<div class="card"><h3>🔍 Barcode Scanner</h3><p>Scan or type barcode to find or sell fast.</p></div>
+<div class="card"><h3>💰 Sales & Report</h3><p>Tap + / - to sell. Total sales in Rands.</p></div>
+<div class="card"><h3>👥 Staff - Admin Only</h3><p>Admin, Cashier, Viewer. You control who sees what.</p></div>
+<div class="card"><h3>☁️ Backup, Export & Sync</h3><p>Export CSV, Backup, Restore, Cloud Sync.</p></div>
 </div>
 </section>
 
-<!-- HOW -->
 <section id="how">
-<h1>How It Works</h1>
-<p class="sub">3 steps. 2 minutes. Done.</p>
+<h1>How It Works</h1><p class="sub">Login → Add Stock → Sell & Track</p>
 <div class="grid">
-<div class="card"><h3>1. Set Your Shop</h3><p>Admin enters Shop Name, adds Staff, sets Low Stock level in Settings.</p></div>
-<div class="card"><h3>2. Add Your Stock</h3><p>Add any products you sell. Name, Qty, Price, Barcode. Edit anytime.</p></div>
-<div class="card"><h3>3. Sell & Track</h3><p>Sell with barcode or tap. See sales, low stock, reports. Sync to cloud.</p></div>
+<div class="card"><h3>1. Login As Admin</h3><p>First login: admin / admin123. Then change password & add staff.</p></div>
+<div class="card"><h3>2. Add Your Stock</h3><p>Add any products. Edit anytime.</p></div>
+<div class="card"><h3>3. Sell & Track</h3><p>Sell, see sales, low stock, reports.</p></div>
 </div>
-<div style="margin-top:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;width:min(700px,95%);text-align:left">
-<b>✏️ Admin Can Edit Everything:</b>
-<p style="color:#A0A8B8;font-size:14px;margin-top:8px;line-height:1.6">Shop Name • Product Name • Price • Quantity • Barcode • Low Stock Level • Staff • Passwords • Appearance Dark / Light • All Settings</p>
-</div>
-<button class="btn" onclick="openApp()" style="margin-top:24px;padding:16px 30px">Start Now →</button>
+<button class="btn" onclick="openApp()" style="margin-top:24px">Start Now →</button>
 </section>
 
-<!-- REAL APP - THIS IS WHERE BUTTONS GO -->
+<!-- APP -->
 <section id="app">
 <h1 style="font-size:clamp(30px,5vw,50px)">Your <span>Dashboard</span></h1>
-<p class="sub">This is the real app. Add products, edit them, sell them. It saves on your phone.</p>
+<p class="sub" id="appHint">Please login to use the dashboard.</p>
+<div class="app-box" id="appBox">
+<h3>Your Products (<span id="countLabel">0</span>)</h3>
+<input id="search" placeholder="🔍 Search product or barcode..." oninput="render()">
+<div id="list"></div>
+<p id="emptyMsg" style="color:#888;font-size:14px;margin-top:12px">No products yet.</p>
 
-<div style="width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:20px;text-align:left">
-<label style="color:#A0A8B8;font-size:13px">SHOP NAME - Admin can change</label>
-<input id="shopInput" placeholder="Type your shop name... e.g. My Shop" oninput="saveShop()">
-<label style="color:#A0A8B8;font-size:13px;display:block;margin-top:14px">LOW STOCK ALERT AT</label>
-<input id="lowInput" type="number" value="5" oninput="saveLow()">
-
+<div id="addBox">
 <h3 style="margin-top:22px">+ Add New Product</h3>
-<input id="pName" placeholder="Product name - any product">
-<input id="pQty" type="number" placeholder="Quantity - e.g. 10">
-<input id="pPrice" type="number" placeholder="Price (R) - e.g. 25">
+<input id="pName" placeholder="Product name">
+<input id="pQty" type="number" placeholder="Quantity">
+<input id="pPrice" type="number" placeholder="Price (R)">
 <input id="pBarcode" placeholder="Barcode (optional)">
 <button class="btn" onclick="addProduct()" style="margin-top:12px;width:100%">+ Add Product</button>
-
-<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-<input id="search" placeholder="🔍 Search product or scan barcode..." oninput="render()" style="flex:1;margin:0">
-<button class="small-btn" onclick="exportCSV()">Export Excel (CSV)</button>
-<button class="small-btn" onclick="clearAll()">Clear All</button>
 </div>
 
-<h3 style="margin-top:22px">Your Products (<span id="countLabel">0</span>)</h3>
-<div id="list"></div>
-<p id="emptyMsg" style="color:#888;font-size:14px;margin-top:12px">No products yet. Add your first product above.</p>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="small-btn" onclick="exportCSV()">Export Excel (CSV)</button><button class="small-btn" onclick="downloadBackup()">Download Backup</button></div>
+
+<!-- ADMIN SETTINGS - ONLY ADMIN SEES THIS -->
+<div id="settingsBox" class="hidden" style="margin-top:26px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px">
+<h3>⚙️ Admin Settings — Only Admin Can See This</h3>
+<label style="color:#A0A8B8;font-size:13px">SHOP NAME</label>
+<input id="shopInput" placeholder="Your shop name" oninput="saveShop()">
+<label style="color:#A0A8B8;font-size:13px">LOW STOCK ALERT AT</label>
+<input id="lowInput" type="number" value="5" oninput="saveLow()">
+<label style="color:#A0A8B8;font-size:13px">APPEARANCE</label>
+<select id="themeSelect" onchange="changeTheme()"><option value="dark">Dark Mode</option><option value="light">Light Mode</option></select>
+<label style="color:#A0A8B8;font-size:13px">CHANGE ADMIN PASSWORD</label>
+<input id="newPass" type="password" placeholder="New admin password">
+<button class="small-btn green" onclick="changePass()" style="margin-top:10px">Save New Password</button>
+
+<h3 style="margin-top:22px">👥 Staff Management</h3>
+<input id="staffUser" placeholder="New staff username">
+<input id="staffPass" type="password" placeholder="New staff password">
+<select id="staffRole"><option value="Cashier">Cashier - can sell, cannot delete / settings</option><option value="Viewer">Viewer - can only view</option><option value="Admin">Admin - full control</option></select>
+<button class="btn" onclick="addStaff()" style="margin-top:10px;width:100%">+ Add Staff</button>
+<div id="staffList"></div>
+
+<h3 style="margin-top:22px">☁️ Backup / Restore</h3>
+<input type="file" id="restoreFile" accept=".json">
+<button class="small-btn" onclick="restoreBackup()" style="margin-top:10px">Restore Backup File</button>
+<button class="small-btn red" onclick="clearAll()" style="margin-top:10px">Clear All Products</button>
+<button class="small-btn red" onclick="resetApp()" style="margin-top:10px">Reset App (Danger Zone)</button>
 </div>
-<button class="btn2" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})" style="margin-top:20px">↑ Back To Top</button>
+<div id="noSettingsMsg" style="margin-top:18px;color:#FFB020;font-size:14px">🔒 Settings are Admin only. Login as Admin to see Settings.</div>
+</div>
 </section>
 
-<!-- CTA -->
-<section>
-<h1>Ready To<br><span>Sync Your Shop?</span></h1>
-<p class="sub">Stop guessing. Start knowing what's in stock.</p>
-<button class="btn" onclick="openApp()" style="padding:18px 36px;font-size:18px">Open StockSync App</button>
-</section>
+<section><h1>Ready To<br><span>Sync Your Shop?</span></h1><button class="btn" onclick="openApp()" style="padding:18px 36px;font-size:18px;margin-top:14px">Open StockSync App</button></section>
 
 <script>
-let products = JSON.parse(localStorage.getItem('ss_products')||'[]');
-let sales = parseFloat(localStorage.getItem('ss_sales')||'0');
-let lowAt = parseInt(localStorage.getItem('ss_low')||'5');
-let shop = localStorage.getItem('ss_shop')||'';
-document.getElementById('lowInput').value = lowAt;
-document.getElementById('shopInput').value = shop;
-if(shop) document.getElementById('shopNamePreview').innerText = shop;
+let products=JSON.parse(localStorage.getItem('ss_products')||'[]');
+let sales=parseFloat(localStorage.getItem('ss_sales')||'0');
+let lowAt=parseInt(localStorage.getItem('ss_low')||'5');
+let shop=localStorage.getItem('ss_shop')||'';
+let users=JSON.parse(localStorage.getItem('ss_users')||'[{"user":"admin","pass":"admin123","role":"Admin"}]');
+let current=JSON.parse(localStorage.getItem('ss_current')||'null');
+let theme=localStorage.getItem('ss_theme')||'dark';
+document.getElementById('lowInput').value=lowAt; document.getElementById('shopInput').value=shop; document.getElementById('themeSelect').value=theme;
+if(theme==='light') document.body.classList.add('light');
+if(shop) document.getElementById('shopNamePreview').innerText=shop;
 
-function openApp(){ document.getElementById('app').scrollIntoView({behavior:'smooth'}); }
+function saveUsers(){ localStorage.setItem('ss_users',JSON.stringify(users)); }
+function openLogin(){ document.getElementById('loginScreen').style.display='flex'; }
+function closeLogin(){ document.getElementById('loginScreen').style.display='none'; }
+function openApp(){ if(!current){ openLogin(); return; } document.getElementById('app').scrollIntoView({behavior:'smooth'}); }
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim(); const p=document.getElementById('loginPass').value;
+  const found=users.find(x=>x.user===u && x.pass===p);
+  if(!found){ document.getElementById('loginError').innerText='Wrong username or password. Try admin / admin123'; return; }
+  current=found; localStorage.setItem('ss_current',JSON.stringify(current)); closeLogin(); updateAuth(); render(); alert('Welcome '+found.user+' ('+found.role+')');
+}
+function doLogout(){ current=null; localStorage.removeItem('ss_current'); updateAuth(); render(); alert('Logged out'); }
+function updateAuth(){
+  const badge=document.getElementById('userBadge'), loginBtn=document.getElementById('navLoginBtn'), logoutBtn=document.getElementById('navLogoutBtn');
+  if(current){ badge.classList.remove('hidden'); badge.innerText=current.user+' • '+current.role; loginBtn.classList.add('hidden'); logoutBtn.classList.remove('hidden'); document.getElementById('roleLabel').innerText=current.user+' • '+current.role; document.getElementById('appHint').innerText='Logged in as '+current.user+' ('+current.role+')'; }
+  else { badge.classList.add('hidden'); loginBtn.classList.remove('hidden'); logoutBtn.classList.add('hidden'); document.getElementById('roleLabel').innerText='Not logged in'; document.getElementById('appHint').innerText='Please login to use the dashboard.'; }
+  const isAdmin=current && current.role==='Admin';
+  document.getElementById('settingsBox').classList.toggle('hidden',!isAdmin);
+  document.getElementById('noSettingsMsg').style.display=isAdmin?'none':'block';
+  document.getElementById('addBox').style.display=(current && current.role!=='Viewer')?'block':'none';
+  renderStaff();
+}
 function saveShop(){ shop=document.getElementById('shopInput').value; localStorage.setItem('ss_shop',shop); document.getElementById('shopNamePreview').innerText=shop||'Your Shop Name'; }
 function saveLow(){ lowAt=parseInt(document.getElementById('lowInput').value)||5; localStorage.setItem('ss_low',lowAt); render(); }
+function changeTheme(){ theme=document.getElementById('themeSelect').value; localStorage.setItem('ss_theme',theme); document.body.classList.toggle('light',theme==='light'); }
+function changePass(){
+  const np=document.getElementById('newPass').value.trim(); if(!np){ alert('Type a new password first'); return; }
+  const me=users.find(x=>x.user===current.user); me.pass=np; saveUsers(); current=me; localStorage.setItem('ss_current',JSON.stringify(current)); document.getElementById('newPass').value=''; alert('Admin password changed to: '+np);
+}
+function addStaff(){
+  if(!current||current.role!=='Admin'){ alert('Admin only'); return; }
+  const u=document.getElementById('staffUser').value.trim(), p=document.getElementById('staffPass').value, r=document.getElementById('staffRole').value;
+  if(!u||!p){ alert('Type staff username + password'); return; }
+  if(users.find(x=>x.user===u)){ alert('That username already exists'); return; }
+  users.push({user:u,pass:p,role:r}); saveUsers(); document.getElementById('staffUser').value=''; document.getElementById('staffPass').value=''; renderStaff(); alert('Staff added: '+u+' ('+r+')');
+}
+function delStaff(u){ if(u==='admin'){ alert('Cannot delete main admin'); return; } if(confirm('Remove staff '+u+'?')){ users=users.filter(x=>x.user!==u); saveUsers(); renderStaff(); } }
+function renderStaff(){
+  const el=document.getElementById('staffList'); if(!el) return;
+  el.innerHTML=users.map(x=>`<div class="prod"><div><b>${x.user}</b><br><small style="color:#A0A8B8">${x.role}</small></div><button class="small-btn red" onclick="delStaff('${x.user}')">Remove</button></div>`).join('');
+}
 function save(){ localStorage.setItem('ss_products',JSON.stringify(products)); localStorage.setItem('ss_sales',sales); render(); }
 function addProduct(){
-  const n=document.getElementById('pName').value.trim();
-  const q=parseInt(document.getElementById('pQty').value)||0;
-  const pr=parseFloat(document.getElementById('pPrice').value)||0;
-  const b=document.getElementById('pBarcode').value.trim();
-  if(!n){ alert('Please type a product name first'); return; }
-  products.push({name:n,qty:q,price:pr,barcode:b});
-  document.getElementById('pName').value=''; document.getElementById('pQty').value=''; document.getElementById('pPrice').value=''; document.getElementById('pBarcode').value='';
-  save(); alert('Added: '+n);
+  if(!current){ openLogin(); return; } if(current.role==='Viewer'){ alert('Viewer cannot add products'); return; }
+  const n=document.getElementById('pName').value.trim(), q=parseInt(document.getElementById('pQty').value)||0, pr=parseFloat(document.getElementById('pPrice').value)||0, b=document.getElementById('pBarcode').value.trim();
+  if(!n){ alert('Type product name first'); return; }
+  products.push({name:n,qty:q,price:pr,barcode:b}); ['pName','pQty','pPrice','pBarcode'].forEach(id=>document.getElementById(id).value=''); save(); alert('Added: '+n);
 }
-function sell(i,amount){
-  if(products[i].qty+amount<0){ alert('Not enough stock'); return; }
-  products[i].qty+=amount;
-  if(amount<0) sales+=products[i].price;
-  if(amount>0) sales-=products[i].price;
-  if(sales<0) sales=0;
-  save();
+function sell(i,amt){
+  if(!current){ openLogin(); return; } if(current.role==='Viewer'){ alert('Viewer cannot sell'); return; }
+  if(products[i].qty+amt<0){ alert('Not enough stock'); return; }
+  products[i].qty+=amt; if(amt<0) sales+=products[i].price; if(amt>0) sales-=products[i].price; if(sales<0) sales=0; save();
 }
 function editProduct(i){
-  const p=products[i];
-  const n=prompt('Edit product name:',p.name); if(n===null) return;
-  const q=prompt('Edit quantity:',p.qty); if(q===null) return;
-  const pr=prompt('Edit price (R):',p.price); if(pr===null) return;
-  const b=prompt('Edit barcode:',p.barcode); if(b===null) return;
-  products[i]={name:n||p.name,qty:parseInt(q)||0,price:parseFloat(pr)||0,barcode:b||''};
-  save();
+  if(!current||current.role==='Viewer'){ alert('Viewer cannot edit'); return; }
+  const p=products[i]; const n=prompt('Edit name:',p.name); if(n===null) return; const q=prompt('Edit qty:',p.qty); if(q===null) return; const pr=prompt('Edit price:',p.price); if(pr===null) return; const b=prompt('Edit barcode:',p.barcode); if(b===null) return;
+  products[i]={name:n||p.name,qty:parseInt(q)||0,price:parseFloat(pr)||0,barcode:b||''}; save();
 }
-function delProduct(i){ if(confirm('Delete '+products[i].name+'?')){ products.splice(i,1); save(); } }
-function clearAll(){ if(confirm('Delete ALL products and reset sales?')){ products=[]; sales=0; save(); } }
+function delProduct(i){
+  if(!current||current.role!=='Admin'){ alert('Only Admin can delete'); return; }
+  if(confirm('Delete '+products[i].name+'?')){ products.splice(i,1); save(); }
+}
+function clearAll(){ if(!current||current.role!=='Admin'){ alert('Admin only'); return; } if(confirm('Delete ALL products?')){ products=[]; sales=0; save(); } }
+function resetApp(){ if(!current||current.role!=='Admin'){ alert('Admin only'); return; } if(confirm('RESET EVERYTHING? This deletes products, sales, staff, shop name.')){ localStorage.clear(); location.reload(); } }
 function exportCSV(){
-  if(!products.length){ alert('No products to export yet'); return; }
+  if(!products.length){ alert('No products yet'); return; }
   let csv='Name,Qty,Price,Barcode\n'+products.map(p=>`"${p.name}",${p.qty},${p.price},"${p.barcode}"`).join('\n');
   let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='stocksync.csv'; a.click();
+}
+function downloadBackup(){
+  const data={products,sales,lowAt,shop,users}; let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})); a.download='stocksync-backup.json'; a.click();
+}
+function restoreBackup(){
+  const f=document.getElementById('restoreFile').files[0]; if(!f){ alert('Choose a backup file first'); return; }
+  const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); products=d.products||[]; sales=d.sales||0; lowAt=d.lowAt||5; shop=d.shop||''; if(d.users) users=d.users; localStorage.setItem('ss_products',JSON.stringify(products)); localStorage.setItem('ss_sales',sales); localStorage.setItem('ss_low',lowAt); localStorage.setItem('ss_shop',shop); saveUsers(); location.reload(); }catch(e){ alert('Invalid backup file'); } }; r.readAsText(f);
 }
 function render(){
   const q=(document.getElementById('search')?.value||'').toLowerCase();
@@ -183,21 +253,15 @@ function render(){
   document.getElementById('c4').innerText='R '+sales.toFixed(2);
   document.getElementById('countLabel').innerText=filtered.length;
   document.getElementById('emptyMsg').style.display=filtered.length?'none':'block';
-  document.getElementById('list').innerHTML=filtered.map((p,idx)=>{
-    const realIdx=products.indexOf(p);
-    const low=p.qty<=lowAt?' <span style="color:#FFB020;font-weight:800">⚠️ LOW</span>':'';
-    return `<div class="prod"><div><b>${p.name}</b>${low}<br><small style="color:#A0A8B8">Qty: ${p.qty} • R ${p.price.toFixed(2)} ${p.barcode?'• '+p.barcode:''}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="small-btn green" onclick="sell(${realIdx},-1)">Sell -1</button><button class="small-btn" onclick="sell(${realIdx},1)">+1</button><button class="small-btn" onclick="editProduct(${realIdx})">Edit</button><button class="small-btn red" onclick="delProduct(${realIdx})">Delete</button></div></div>`;
+  const canEdit=current && current.role!=='Viewer', isAdmin=current && current.role==='Admin';
+  document.getElementById('list').innerHTML=filtered.map(p=>{
+    const idx=products.indexOf(p); const low=p.qty<=lowAt?' <span style="color:#FFB020;font-weight:800">⚠️ LOW</span>':'';
+    return `<div class="prod"><div><b>${p.name}</b>${low}<br><small style="color:#A0A8B8">Qty: ${p.qty} • R ${p.price.toFixed(2)} ${p.barcode?'• '+p.barcode:''}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap">${canEdit?`<button class="small-btn green" onclick="sell(${idx},-1)">Sell -1</button><button class="small-btn" onclick="sell(${idx},1)">+1</button><button class="small-btn" onclick="editProduct(${idx})">Edit</button>`:''}${isAdmin?`<button class="small-btn red" onclick="delProduct(${idx})">Delete</button>`:''}</div></div>`;
   }).join('');
 }
-render();
-// Parallax + Scroll reveal
-document.addEventListener('mousemove',e=>{
-  const x=(e.clientX/window.innerWidth-0.5), y=(e.clientY/window.innerHeight-0.5);
-  const b=document.getElementById('blob1'); if(b) b.style.transform=`translate(${x*60}px, ${y*60}px)`;
-  const p=document.getElementById('plx1'); if(p) p.style.transform=`translateX(${x*-80}px)`;
-});
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
-document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+updateAuth(); render();
+document.addEventListener('mousemove',e=>{ const x=(e.clientX/window.innerWidth-0.5), y=(e.clientY/window.innerHeight-0.5); const b=document.getElementById('blob1'); if(b) b.style.transform=`translate(${x*60}px, ${y*60}px)`; const p=document.getElementById('plx1'); if(p) p.style.transform=`translateX(${x*-80}px)`; });
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15}); document.querySelectorAll('.card').forEach(c=>obs.observe(c));
 </script>
 </body>
 </html>
