@@ -1,89 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StockSync - $15K Experience</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StockSync – Manage your shop smartly</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{background:#070B14;color:white;overflow-x:hidden}
-/* 4. VISUAL EXPERIENCE - glow blobs */
-.blob{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0;pointer-events:none}
-.b1{background:#00FFA3;top:-100px;left:-100px}.b2{background:#6C5CFF;bottom:-100px;right:-100px}
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:20px;align-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
-nav b{font-size:20px} nav b span{color:#00FFA3} nav a{color:#ccc;text-decoration:none;font-size:13px;font-weight:600}
-.btn{background:#00FFA3;color:#000;padding:10px 18px;border-radius:999px;font-weight:800;border:none;cursor:pointer}
-/* 5. STORYTELLING - sections */
-section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px}
-h1{font-size:clamp(38px,7vw,72px);line-height:1.05;font-weight:900} h1 span{color:#00FFA3}
-p.sub{color:#A0A8B8;max-width:560px;margin:18px auto;font-size:17px;line-height:1.6}
-/* 1. 3D ANIMATION - hero card */
-.hero-card{margin-top:36px;width:min(920px,95%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:24px;backdrop-filter:blur(20px);box-shadow:0 40px 80px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .2s}
-.hero-top{display:flex;justify-content:space-between;text-align:left}
-.big{font-size:42px;font-weight:900}.green{color:#00FFA3}
-.chart{height:180px;margin-top:16px;background:linear-gradient(180deg,rgba(0,255,163,.18),transparent);border-radius:18px;overflow:hidden}
-.grid{width:min(1100px,95%);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
-@media(max-width:750px){.grid{grid-template-columns:1fr}}
-/* 2. PARALLAX + 3. SCROLL EFFECT */
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;text-align:left;transform:translateY(50px);opacity:0;transition:all .8s cubic-bezier(.2,.8,.2,1)}
-.card.show{transform:translateY(0);opacity:1}
-.card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(-6deg) scale(1.02)}
-.card h3{font-size:20px}.card p{color:#A0A8B8;font-size:14px;margin-top:8px;line-height:1.5}
-.parallax{position:absolute;font-size:120px;font-weight:900;opacity:.06;white-space:nowrap;pointer-events:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top center,#133b56 0%,#0b1320 55%,#070b14 100%);color:#f1f5f9;padding:20px;transition:background .3s}
+.theme{position:fixed;top:16px;right:16px;z-index:10;display:flex;align-items:center;gap:6px;background:rgba(23,33,47,0.78);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;color:#f1f5f9;cursor:pointer}
+.login-card{width:100%;max-width:390px;background:rgba(23,33,47,0.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:36px 24px 28px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.65);position:relative}
+.logo-wrap{width:84px;height:84px;margin:0 auto 16px;position:relative}
+.logo-box{width:84px;height:84px;border-radius:20px;background:linear-gradient(180deg,#1E3A5F,#0F172A);border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);position:relative}
+.header{text-align:center;margin-bottom:22px}
+.header h1{font-size:32px;font-weight:800;letter-spacing:-0.5px}
+.header p{font-size:13px;color:#94A3B8;margin-top:4px}
+label{display:block;font-size:13px;font-weight:600;color:#CBD5E1;margin:14px 0 6px}
+.field{position:relative}
+.field svg{position:absolute;left:12px;top:13px;opacity:.7}
+.field input,.field select{width:100%;background:rgba(10,18,32,0.65);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:13px 40px 13px 38px;color:#fff;font-size:14px;outline:none}
+.field input::placeholder{color:#64748B}
+.field select{appearance:none}
+.field select option{color:#0F172A}
+.chevron{position:absolute;right:12px;top:13px;color:#94A3B8;pointer-events:none}
+.eye{position:absolute;right:10px;top:10px;background:none;border:none;color:#94A3B8;cursor:pointer}
+.hint{margin:16px 0;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.3);border-radius:10px;padding:10px 12px;font-size:11px;line-height:1.5;color:#A7F3D0;text-align:center}
+.btn{width:100%;background:linear-gradient(90deg,#0EA5E9,#2563EB);color:#fff;font-weight:700;font-size:15px;padding:13px;border:none;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(0.98)}
+.tip{font-size:11px;color:#64748B;text-align:center;margin-top:14px}
+.err{font-size:12px;color:#F87171;text-align:center;margin-top:8px;min-height:16px;font-weight:600}
+/* LIGHT MODE */
+body.light{background:radial-gradient(circle at top center,#DBEAFE 0%,#EEF2F7 55%,#E2E8F0 100%);color:#0F172A}
+body.light .theme{background:rgba(255,255,255,0.8);border-color:#E2E8F0;color:#0F172A}
+body.light .login-card{background:rgba(255,255,255,0.75);border-color:rgba(15,23,42,0.08);box-shadow:0 20px 40px rgba(15,23,42,0.08)}
+body.light .header p{color:#64748B}
+body.light label{color:#334155}
+body.light .field input, body.light .field select{background:#F8FAFC;border-color:#E2E8F0;color:#0F172A}
+body.light .field input::placeholder{color:#94A3B8}
+body.light .hint{background:rgba(16,185,129,0.1);color:#047857}
+body.light .tip{color:#94A3B8}
 </style>
 </head>
 <body>
-<div class="blob b1" id="blob1"></div><div class="blob b2"></div>
+<button class="theme" onclick="toggleTheme()"><span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span></button>
 
-<nav><b>Stock<span>Sync</span></b><a href="#">Dashboard</a><a href="#">Markets</a><a href="#">Portfolio</a><button class="btn">Get App</button></nav>
+<div class="login-card">
+  <!-- 3D BOX LOGO LIKE YOUR PHOTO -->
+  <div class="logo-wrap">
+    <div class="logo-box">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l1.5 2.5L12 7 10.5 4.5L12 2z" fill="#38BDF8" stroke="none"/>
+        <path d="M12 22l-1.5-2.5L12 17l1.5 2.5L12 22z" fill="#38BDF8" stroke="none"/>
+        <path d="M2 12l2.5-1.5L7 12l-2.5 1.5L2 12z" fill="#38BDF8" stroke="none"/>
+        <path d="M22 12l-2.5-1.5L17 12l2.5 1.5L22 12z" fill="#38BDF8" stroke="none"/>
+        <path d="M12 7v10M7 9.5v5M17 9.5v5" stroke="#fff" stroke-width="1.2"/>
+        <path d="M12 7l5 2.5v5L12 17l-5-2.5v-5L12 7z" fill="#1E40AF" stroke="#60A5FA"/>
+        <path d="M12 7l5 2.5L12 12l-5-2.5L12 7z" fill="#3B82F6"/>
+        <path d="M12 12v5M7 9.5L12 12l5-2.5" stroke="#93C5FD" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
 
-<!-- STORY 1: HOOK -->
-<section id="s1">
-<div class="parallax" id="plx1">STOCKS • STOCKS • STOCKS</div>
-<p style="letter-spacing:3px;color:#00FFA3;font-weight:700;font-size:13px">YOUR MONEY. IN SYNC.</p>
-<h1>See Your Money<br><span>Move In Real Time.</span></h1>
-<p class="sub">StockSync turns confusing numbers into a beautiful, living story. Your portfolio, your stocks, your future — all in one place.</p>
-<button class="btn" style="padding:16px 30px;font-size:16px">Start Tracking Free →</button>
+  <div class="header"><h1>StockSync</h1><p>Manage your shop smartly</p></div>
 
-<!-- 3D CARD -->
-<div class="hero-card" id="heroCard">
-<div class="hero-top"><div><small style="color:#A0A8B8">Portfolio Balance</small><div class="big">$124,582.36 <span class="green" style="font-size:20px">▲ +2.4%</span></div></div><div style="text-align:right"><small style="color:#A0A8B8">Today</small><div class="green" style="font-weight:800">+$2,184.52</div></div></div>
-<div class="chart"><svg width="100%" height="100%" viewBox="0 0 500 180" preserveAspectRatio="none"><path d="M0,140 L80,120 L160,130 L240,80 L320,95 L400,45 L500,20 L500,180 L0,180 Z" fill="#00FFA3" opacity="0.2"/><path d="M0,140 L80,120 L160,130 L240,80 L320,95 L400,45 L500,20" fill="none" stroke="#00FFA3" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <form id="loginForm">
+    <label>Your Name</label>
+    <div class="field">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <input id="username" placeholder="e.g. Mthokozisi" autocomplete="username">
+    </div>
+
+    <label>Role</label>
+    <div class="field">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <select id="role"><option>Admin</option><option>Viewer</option><option>Cashier</option></select>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <label>Password</label>
+    <div class="field">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      <input id="password" type="password" placeholder="Enter password">
+      <button type="button" class="eye" id="togglePwd"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+
+    <div class="hint">Default: Admin = admin123 | Viewer = view123<br>Cashier = cash123 — change in Settings</div>
+    <button type="submit" class="btn">Login <span>→</span></button>
+    <p id="err" class="err"></p>
+  </form>
+  <p class="tip">Tip: Tap ☰ in dashboard for Sales, Settings, Staff</p>
 </div>
-<p style="margin-top:16px;color:#888;font-size:13px">↓ Scroll to see the story ↓</p>
-</section>
-
-<!-- STORY 2: STOCKS -->
-<section>
-<h1 style="font-size:clamp(30px,5vw,50px)">Your Stocks, <span>Alive.</span></h1>
-<p class="sub">Not boring tables. Living cards that react to you.</p>
-<div class="grid">
-<div class="card"><h3>🍎 AAPL — Apple</h3><p>$234.50</p><p class="green" style="font-weight:800">+2.12% Today</p><p>Apple is climbing after strong iPhone sales. Your holding is up.</p></div>
-<div class="card"><h3>⚡ TSLA — Tesla</h3><p>$278.65</p><p class="green" style="font-weight:800">+4.23% Today</p><p>Tesla surges on new delivery numbers. Momentum is strong.</p></div>
-<div class="card"><h3>💚 NVDA — Nvidia</h3><p>$930.12</p><p class="green" style="font-weight:800">+3.58% Today</p><p>AI is booming. Nvidia leads the charge again.</p></div>
-</div>
-</section>
-
-<!-- STORY 3: CTA -->
-<section>
-<h1>Ready To<br><span>Sync Your Future?</span></h1>
-<p class="sub">Join 12,000+ investors who stopped guessing and started seeing.</p>
-<button class="btn" style="padding:18px 36px;font-size:18px">Create Free Account</button>
-</section>
 
 <script>
-// 1. 3D TILT
-const hero=document.getElementById('heroCard');
-document.addEventListener('mousemove',e=>{
-  const x=(e.clientX/window.innerWidth-0.5), y=(e.clientY/window.innerHeight-0.5);
-  hero.style.transform=`perspective(1000px) rotateY(${x*12}deg) rotateX(${-y*10}deg)`;
-  // 2. PARALLAX - blobs + text move slower
-  document.getElementById('blob1').style.transform=`translate(${x*60}px, ${y*60}px)`;
-  document.getElementById('plx1').style.transform=`translateX(${x*-80}px)`;
+let settings = JSON.parse(localStorage.getItem('stocksync_settings') || '{"dark":true}');
+function applyTheme(){ const dark = settings.dark !== false; document.body.classList.toggle('light', !dark); document.getElementById('themeLabel').textContent = dark ? 'Dark' : 'Light'; document.getElementById('themeIcon').textContent = dark ? '🌙' : '☀️'; }
+function toggleTheme(){ settings.dark = !(settings.dark !== false); localStorage.setItem('stocksync_settings', JSON.stringify(settings)); applyTheme(); }
+applyTheme();
+let shown=false;
+document.getElementById('togglePwd').onclick=()=>{ shown=!shown; document.getElementById('password').type = shown?'text':'password'; };
+document.getElementById('loginForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const name=document.getElementById('username').value.trim();
+  const role=document.getElementById('role').value;
+  const pass=document.getElementById('password').value.trim();
+  const err=document.getElementById('err');
+  if(!name){ err.textContent='Please enter your name'; return; }
+  if(!pass){ err.textContent='Please enter password'; return; }
+  let users = JSON.parse(localStorage.getItem('stocksync_users') || '[{"name":"Thabo","role":"Admin","pass":"admin123"},{"name":"Viewer","role":"Viewer","pass":"view123"},{"name":"Cashier","role":"Cashier","pass":"cash123"}]');
+  const byRole = users.find(u=>u.role===role && u.pass===pass);
+  const byName = users.find(u=>u.name.toLowerCase()===name.toLowerCase() && u.pass===pass);
+  const found = byName || byRole;
+  if(!found){ err.textContent='Wrong password for '+role+'. Try admin123 / view123 / cash123'; return; }
+  const finalRole = byName ? byName.role : role;
+  sessionStorage.setItem('stocksync_user', JSON.stringify({name, role:finalRole, loginTime:Date.now()}));
+  window.location.href='dashboard.html';
 });
-// 3. SCROLL EFFECT - reveal on scroll
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.2});
-document.querySelectorAll('.card').forEach(c=>obs.observe(c));
 </script>
 </body>
 </html>
